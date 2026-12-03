@@ -10,7 +10,11 @@ public class Declaracion extends Instruccion {
   }
 
   @Override
-  public KindI kind() { return KindI.DECLARACION;}   
-  public String toString() {return "DEC: " + type + " " + name + "\n";}  
+  public KindI kind() {
+      return KindI.DECLARACION;
+  }
+  public String toString() {
+      return "DEC: " + type + " " + name + "\n";
+  }
 
 }
