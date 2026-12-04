@@ -12,7 +12,7 @@ public class SimpleOp extends E {
 
     @Override
     public KindE kind() {
-        return KindE.EBIN;
+        return KindE.SIMPLEOP;
     }
 
     @Override

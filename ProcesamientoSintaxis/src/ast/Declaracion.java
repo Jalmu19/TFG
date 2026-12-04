@@ -17,4 +17,11 @@ public class Declaracion extends Instruccion {
       return "DEC: " + type + " " + name + "\n";
   }
 
+  public String getName(){
+      return this.name;
+  }
+   public Type getType(){
+        return this.type;
+    }
+
 }

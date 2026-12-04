@@ -1,3 +1,5 @@
 package ast;
 
-public enum KindE {EBIN, BOOL, NUM, ID}
+public enum KindE {
+    EBIN, BOOL, NUM, ID, SIMPLEOP
+}
