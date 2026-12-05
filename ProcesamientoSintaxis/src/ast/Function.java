@@ -17,7 +17,7 @@ public class Function extends Instruccion{
     }
     @Override
     public String toString(){
-        String sol = "FUNCION " + this.name + " Parámetros: ";
+        String sol = "FUNC " + this.name+ "Return " + this.returnType + " Parámetros: ";
         for(Declaracion d : this.params){
             sol += d.toString() + " ";
         }
