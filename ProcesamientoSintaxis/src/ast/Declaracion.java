@@ -20,8 +20,8 @@ public class Declaracion extends Instruccion {
   public String getName(){
       return this.name;
   }
-   public Type getType(){
+  public Type getType(){
         return this.type;
-    }
+  }
 
 }

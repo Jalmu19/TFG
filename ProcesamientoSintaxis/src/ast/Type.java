@@ -1,5 +1,5 @@
 package ast;
 
 public enum Type {
-    BOOL,NUM
+    BOOL,NUM, FLOAT
 }

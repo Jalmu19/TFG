@@ -1,5 +1,6 @@
 package ast;
 
 public enum BinOps {
-    MAS, IGUAL, MAYOR
+    MAS, MENOS, MULTI, DIV,
+    IGUALIGUAL, DISTINTO, MENOR, MAYOR, MENORI, MAYORI;
 }
