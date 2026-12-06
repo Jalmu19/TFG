@@ -10,8 +10,8 @@ public class Main {
        //java -cp jflex.jar jflex.Main lexer.l
        //mover a alex/
 
-       //java -cp cup.jar java_cup.Main -parser AnalizadorSintacticoTiny -symbols ClaseLexica -nopositions Tiny.cup
-       //mover a asint/
+       //java -cp cup.jar java_cup.Main -parser ConstructorAST -symbols ClaseLexica -nopositions Tiny.cup
+       //mover a constructorAST/
 
      Reader input = new InputStreamReader(new FileInputStream(args[0]));
 	 AnalizadorLexicoTiny alex = new AnalizadorLexicoTiny(input);

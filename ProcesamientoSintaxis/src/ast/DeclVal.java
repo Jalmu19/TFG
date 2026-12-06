@@ -1,9 +1,9 @@
 package ast;
 
 public class DeclVal extends Declaracion{
-    private String val;
+    private E val;
 
-    public DeclVal(Type type, String name, String val) {
+    public DeclVal(Type type, String name, E val) {
         super(type,name);
         this.val = val;
     }
@@ -11,7 +11,7 @@ public class DeclVal extends Declaracion{
     @Override
     public String toString() {
         String ret;
-        ret = "DEC: " + this.getType() + " " + this.getName() +" VALUE: " + this.val + "\n";
+        ret = "DEC: " + this.getType() + " " + this.getName() +" VALUE: " + this.val.toString() + "\n";
         return ret;
     }
 }

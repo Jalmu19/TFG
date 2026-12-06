@@ -12,17 +12,48 @@ public class EBin extends E {
    }
 
    public E opnd1() {return opnd1;}
-   public E opnd2() {return opnd2;} 
+
+   public E opnd2() {return opnd2;}
+
    public KindE kind() { return KindE.EBIN; }
-       public String toString() {
+
+   public String toString() {
         String opstr = "";
+
+        //MAS, MENOS, MULTI, DIV,
+        //                    IGUALIGUAL, DISTINTO, MENOR, MAYOR, MENORI, MAYORI;
         switch(op) {
-          case MAS:  opstr = "MAS"; break;
-          case IGUAL: opstr = "IGUAL"; break;
-          case MAYOR:  opstr = "POR"; break;
-          default:
-          break;
-       }
+            case BinOps.MAS:
+                opstr = "MAS";
+                break;
+            case BinOps.MENOS:
+                opstr = "MENOS";
+                break;
+            case BinOps.MULTI:
+                opstr = "MULTIPLICACION";
+                break;
+            case BinOps.DIV :
+                opstr = "DIVISION";
+                break;
+            case BinOps.IGUALIGUAL:
+                opstr = "IGUAL QUE";
+                break;
+            case BinOps.DISTINTO:
+                opstr = "DISTINTO DE";
+                break;
+            case BinOps.MENOR :
+                opstr = "MENOR";
+                break;
+            case BinOps.MAYOR :
+                opstr = "MAYOR";
+                break;
+            case BinOps.MENORI :
+                opstr = "MENOR IGUAL";
+                break;
+            case BinOps.MAYORI :
+                opstr = "MAYOR IGUAL";
+                break;
+        }
         return opnd1 + " " + opstr + " " + opnd2;
     }
   

@@ -33,6 +33,6 @@ public class Function extends Instruccion{
 
     @Override
     public KindI kind() {
-        return KindI.FUNCION;
+        return KindI.FUNC;
     }
 }
