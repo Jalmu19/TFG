@@ -12,6 +12,8 @@ public class Main {
 
        //java -cp cup.jar java_cup.Main -parser ConstructorAST -symbols ClaseLexica -nopositions Tiny.cup
        //mover a constructorAST/
+       //javac -cp "../cup.jar" src\alex\*.java src\ast\*.java src\constructorast\*.java src\errors\*.java
+       //ver los fallos
 
      Reader input = new InputStreamReader(new FileInputStream(args[0]));
 	 AnalizadorLexicoTiny alex = new AnalizadorLexicoTiny(input);

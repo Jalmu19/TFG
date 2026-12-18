@@ -1,5 +1,5 @@
 package ast;
 
 public enum KindE {
-    EBIN, BOOL, NUM, ID, SIMPLEOP
+    EBIN, BOOL, NUM, ID, FLOAT
 }

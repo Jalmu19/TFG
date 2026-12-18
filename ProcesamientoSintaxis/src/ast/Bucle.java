@@ -12,28 +12,17 @@ public class Bucle extends Instruccion{
         this.type = type;
         this.inst = inst;
     }
-    @Override
-    public String toString(){
-        String tipo = "", sol = "BUCLE ";
-
-        switch (this.type){
-            case KindBucle.FOR :
-                tipo = "For ";
-                break;
-            case KindBucle.WHILE:
-                tipo = "While ";
-                break;
-        }
-
-        sol += tipo + condicion.toString()+ " " + "\n";
-        for(Instruccion i : this.inst){
-            sol += i.toString();
-        }
-        return sol + "\n";
-    }
 
     @Override
     public KindI kind() {
        return KindI.BUCLE;
+    }
+
+    public E getCondicion(){
+        return this.condicion;
+    }
+
+    public LinkedList<Instruccion> getInst(){
+        return this.inst;
     }
 }

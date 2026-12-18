@@ -88,9 +88,13 @@ Cond ::= IF PAP E0 : cond PCIERRE LAP LInst : l LCIERRE ElifCase : elif ElseCase
 
 ElseCase  ::= ELSE LAP LInst : l LCIERRE
               {: RETURN = l; :};
+ElseCase  ::=
+              {: RETURN = new LinkedList(); :};
 
 ElifCase  ::= ELIF PAP E0 : cond PCIERRE LAP LInst: l LCIERRE ElifCase
               {: RETURN = new Elif(cond, l); :};
+ElifCase  ::=
+              {: RETURN = new LinkedList(); :};
 
 Op1 ::= IDEN : id PLUSPLUS
         {: RETURN = new SimpleOp(id.lexema, KindOp1.MASMAS); :};
@@ -112,6 +116,8 @@ Function ::= FUNC TIPO_FLOAT IDEN : id PAP Parametros : param PCIERRE LAP LInst 
              {: RETURN = new Function(l, param,Type.FLOAT,id.lexema); :};
 
 Retorno ::= RET E0 : op
+            {: RETURN = new Return(op); :};
+Retorno ::= RET
             {: RETURN = new Return(op); :};
 
 Parametros ::= Decl : d Parametros : p

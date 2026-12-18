@@ -1,6 +1,6 @@
 package ast;
 
-public class SimpleOp extends E {
+public class SimpleOp extends Instruccion {
     private String name;
     private KindOp1 op;
 
@@ -11,12 +11,12 @@ public class SimpleOp extends E {
     }
 
     @Override
-    public KindE kind() {
-        return KindE.SIMPLEOP;
+    public KindI kind() {
+        return KindI.SIMPLEOP;
     }
 
     @Override
-    public String toString() {
+    public String toString(){
         return "OP SIMPLE:" + this.op +" TO: " + this.name;
     }
 }
