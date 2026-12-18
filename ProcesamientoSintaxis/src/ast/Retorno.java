@@ -1,13 +1,13 @@
 package ast;
 
-public class Return extends Instruccion {
+public class Retorno extends Instruccion {
     private E returnValue;
 
-    public Return(E returnValue){
+    public Retorno(E returnValue){
         this.returnValue = returnValue;
     }
 
-    public Return(){
+    public Retorno(){
 
     }
 
@@ -18,6 +18,6 @@ public class Return extends Instruccion {
 
     @Override
     public KindI kind() {
-        return KindI.RETURN;
+        return KindI.RET;
     }
 }

@@ -37,7 +37,7 @@ terminal PAP, PCIERRE, CAP, CCIERRE, LAP, LCIERRE;
 
 
 non terminal  LinkedList<Instruccion> P, LInst, ElseCase, ElifCase;
-non terminal Instruccion Inst, Cond, Asig, Decl, DeclVal , Bucle , Function, Retorno, Parametros;
+non terminal Instruccion Inst, Cond, Asig, Decl, DeclVal , Bucle , Function, Devolver, Parametros;
 non terminal E E0, E1, E2, E3, E4, Op1;
 
 
@@ -63,7 +63,7 @@ Inst ::= Bucle : b
          {: RETURN = b; :};
 Inst ::= Function : f
          {: RETURN = f; :};
-Inst ::= Retorno : r PUNTOCOMA
+Inst ::= Devolver : r PUNTOCOMA
          {: RETURN = r; :};
 
 Asig ::= IDEN : id IGUAL E0 : valor PUNTOCOMA
@@ -83,8 +83,8 @@ DeclVal ::= TIPO_FLOAT : t IDEN : id IGUAL E0 : val
 DeclVal ::= TIPO_BOOL : t IDEN : id IGUAL E0 : val
          {: RETURN : new DeclVal(Type.BOOL, id.lexema, val); :};
 
-Cond ::= IF PAP E0 : cond PCIERRE LAP LInst : l LCIERRE ElifCase : elif ElseCase : else
-         {: RETURN = new Condicional(cond, l, else, elif); :};
+Cond ::= IF PAP E0 : cond PCIERRE LAP LInst : l LCIERRE ElifCase : elf ElseCase : e
+         {: RETURN = new Condicional(cond, l, e, elf); :};
 
 ElseCase  ::= ELSE LAP LInst : l LCIERRE
               {: RETURN = l; :};
@@ -115,10 +115,10 @@ Function ::= FUNC TIPO_BOOL IDEN: id PAP Parametros : param PCIERRE LAP LInst : 
 Function ::= FUNC TIPO_FLOAT IDEN : id PAP Parametros : param PCIERRE LAP LInst : l LCIERRE
              {: RETURN = new Function(l, param,Type.FLOAT,id.lexema); :};
 
-Retorno ::= RET E0 : op
-            {: RETURN = new Return(op); :};
-Retorno ::= RET
-            {: RETURN = new Return(); :};
+Devolver ::= RET E0 : op
+            {: RETURN = new Retorno(op); :};
+Devolver ::= RET
+            {: RETURN = new Retorno(); :};
 
 Parametros ::= Decl : d Parametros : p
                {: p.addFirst(d);
