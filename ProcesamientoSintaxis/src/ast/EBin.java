@@ -20,8 +20,6 @@ public class EBin extends E {
    public String toString() {
         String opstr = "";
 
-        //MAS, MENOS, MULTI, DIV,
-        //                    IGUALIGUAL, DISTINTO, MENOR, MAYOR, MENORI, MAYORI;
         switch(op) {
             case BinOps.MAS:
                 opstr = "MAS";

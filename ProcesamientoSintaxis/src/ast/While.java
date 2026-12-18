@@ -13,7 +13,7 @@ public class While extends Bucle{
 
     @Override
     public String toString(){
-        String tipo = "", sol = "BUCLE ";
+        String sol = "BUCLE ";
 
         sol += "While " + this.getCondicion().toString()+ " " + "\n";
         for(Instruccion i : this.getInst()){

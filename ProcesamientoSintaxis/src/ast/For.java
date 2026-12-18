@@ -8,10 +8,10 @@ public class For extends Bucle{
     //los for añaden la declaracio con valor y el incremento
 
     private DeclVal var;
-    //TODO: Esto no tiene sentido, debe ser o una EBin o una SimpleOp
-    private ASTNode incremento;
+    //TODO: Ver fichero por hacer.txt, implementar que se pueda usar tambien i + 5
+    private SimpleOp incremento;
 
-    public For(KindBucle type, LinkedList<Instruccion> inst, E condicion, DeclVal var, ASTNode incr) {
+    public For(KindBucle type, LinkedList<Instruccion> inst, E condicion, DeclVal var, SimpleOp incr) {
         super(type, inst, condicion);
         this.var = var;
         this.incremento = incr;
@@ -20,9 +20,9 @@ public class For extends Bucle{
 
     @Override
     public String toString(){
-        String tipo = "", sol = "BUCLE ";
+        String sol = "BUCLE For";
 
-        sol += "For " + this.getCondicion().toString()+ " " + "\n";
+        sol += "( "+this.var.toString() + " " + this.getCondicion().toString()+ " " + this.incremento.toString() + " )" + "\n";
         for(Instruccion i : this.getInst()){
             sol += i.toString();
         }

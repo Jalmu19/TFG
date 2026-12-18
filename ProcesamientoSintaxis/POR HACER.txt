@@ -1,0 +1,5 @@
+De momento voy a poner que los for tienen solo ++i o --i
+-> hay que hacer un nodo a parte que pueda ser op1(opSimple) o una E0 como en la practica anterior
+
+Poner en toStrings sin \n, si en algun punto los necesito, por ejemplo, si llamo a alguna instruccion
+los añado en ese punto a mano.

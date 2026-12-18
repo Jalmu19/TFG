@@ -7,6 +7,10 @@ public class Return extends Instruccion {
         this.returnValue = returnValue;
     }
 
+    public Return(){
+
+    }
+
     @Override
     public String toString(){
         return "Return " + this.returnValue + "\n";

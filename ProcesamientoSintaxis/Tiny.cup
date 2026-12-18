@@ -94,7 +94,7 @@ ElseCase  ::=
 ElifCase  ::= ELIF PAP E0 : cond PCIERRE LAP LInst: l LCIERRE ElifCase
               {: RETURN = new Elif(cond, l); :};
 ElifCase  ::=
-              {: RETURN = new LinkedList(); :};
+              {: RETURN = new Elif(); :};
 
 Op1 ::= IDEN : id PLUSPLUS
         {: RETURN = new SimpleOp(id.lexema, KindOp1.MASMAS); :};
@@ -102,9 +102,9 @@ Op1 ::= IDEN : id MENOSMENOS
         {: RETURN = new SimpleOp(id.lexema, KindOp1.MENOSMENOS); :};
 
 Bucle ::= FOR PAP DeclVal : it PUNTOCOMA E0 : cond PUNTOCOMA Op1 : op PCIERRE LAP LInst : l LCIERRE
-          {: RETURN = new Bucle(KindBucle.FOR, l, cond); :};
+          {: RETURN = new For(KindBucle.FOR, l, cond, it, op); :};
 Bucle ::=  WHILE PAP E0 : cond PCIERRE LAP LInst: l LCIERRE
-          {: RETURN = new Bucle(KindBucle.WHILE, l, cond); :};
+          {: RETURN = new While(KindBucle.WHILE, l, cond); :};
 
 Function ::= FUNC TIPO_ENT IDEN : id PAP Parametros : param PCIERRE LAP LInst : l LCIERRE
              {: RETURN = new Function(l, param,Type.NUM,id.lexema); :};
@@ -118,7 +118,7 @@ Function ::= FUNC TIPO_FLOAT IDEN : id PAP Parametros : param PCIERRE LAP LInst 
 Retorno ::= RET E0 : op
             {: RETURN = new Return(op); :};
 Retorno ::= RET
-            {: RETURN = new Return(op); :};
+            {: RETURN = new Return(); :};
 
 Parametros ::= Decl : d Parametros : p
                {: p.addFirst(d);

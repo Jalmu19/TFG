@@ -2,7 +2,7 @@ package ast;
 
 import java.util.LinkedList;
 
-public class Bucle extends Instruccion{
+public abstract class Bucle extends Instruccion{
     private E condicion;
     private LinkedList<Instruccion> inst;
     private KindBucle type;

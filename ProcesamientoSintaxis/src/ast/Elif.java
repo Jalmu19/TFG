@@ -13,6 +13,10 @@ public class Elif extends Instruccion{
         this.instr = lInst;
     }
 
+    public Elif(){
+
+    }
+
     @Override
     public String toString() {
         String value = "";
