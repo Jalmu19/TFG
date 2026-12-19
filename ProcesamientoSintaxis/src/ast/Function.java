@@ -7,9 +7,9 @@ public class Function extends Instruccion{
     private LinkedList<Instruccion> instr;
     private String name;
     //TODO: Esto no se si es correcto como lista de declaraciones o crear un nuevo nodo parámetro
-    private LinkedList<Instruccion> params;
+    private LinkedList<Declaracion> params;
 
-    public Function(LinkedList<Instruccion> instr,LinkedList<Instruccion> params, Type returnType, String name ){
+    public Function(LinkedList<Instruccion> instr,LinkedList<Declaracion> params, Type returnType, String name ){
         this.instr = instr;
         this.params = params;
         this.returnType = returnType;
@@ -18,7 +18,7 @@ public class Function extends Instruccion{
     @Override
     public String toString(){
         String sol = "FUNC " + this.name+ "Return " + this.returnType + " Parámetros: ";
-        for(Instruccion d : this.params){
+        for(Declaracion d : this.params){
             sol += d.toString() + " ";
         }
         sol += "\n";

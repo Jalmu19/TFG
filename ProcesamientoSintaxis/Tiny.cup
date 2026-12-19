@@ -35,14 +35,14 @@ terminal IGUAL, IGUALIGUAL, DISTINTO, PLUSPLUS, MENOSMENOS, MENOR, MAYOR, MENORI
 terminal PAP, PCIERRE, CAP, CCIERRE, LAP, LCIERRE;
 
 
-non terminal  LinkedList<Instruccion> P, LInst, ElseCase, Parametros;
-non terminal Instruccion Inst, Cond, Asig, Bucle, Function, Devolver, Decl;
+non terminal  LinkedList<Instruccion> P, LInst, ElseCase;
+non terminal Instruccion Inst, Cond, Asig, Bucle, Function, Devolver;
 non terminal SimpleOp OpSimple;
-//non terminal Declaracion Decl;
+non terminal Declaracion Decl;
 non terminal DeclVal DeclVal;
 non terminal E E0, E1, E2, E3, E4;
 non terminal Elif ElifCase;
-//non terminal LinkedList<Declaracion> Parametros;
+non terminal LinkedList<Declaracion> Parametros;
 
 P       ::= LInst : l
             {:RESULT = l; :};
@@ -123,7 +123,7 @@ Devolver ::= RET E0 : op
 Devolver ::= RET
             {: RESULT = new Retorno(); :};
 
-Parametros ::= Decl : d Parametros : p
+Parametros ::= Decl : d COMA Parametros : p
                {: p.addFirst(d);
                   RESULT = p;
                :};

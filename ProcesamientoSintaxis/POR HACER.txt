@@ -3,3 +3,7 @@ De momento voy a poner que los for tienen solo ++i o --i
 
 Poner en toStrings sin \n, si en algun punto los necesito, por ejemplo, si llamo a alguna instruccion
 los añado en ese punto a mano.
+
+El problema de los parámetros y las comas 2, ahora es personal -> (o pones coma al final de los parámetros o no va)
+
+No pilla numeros reales, si lleva . no lo lee y sale null pero si crea el nodo como tal
