@@ -19,14 +19,17 @@ public class Elif extends Instruccion{
 
     @Override
     public String toString() {
-        String value = "";
+        String value = "ELIF ";
 
-        value += "ELIF " + this.condicion.toString() + ":\n";
-        for(Instruccion i : this.instr) {
-            value += i.toString();
+        if(this.condicion == null && this.instr == null){
+            value += ":\n";
+            return value;
         }
 
-        value += "\n";
+        value += this.condicion.toString() + ":\n";
+        for(Instruccion i : this.instr) {
+            value += "   " + i.toString();
+        }
 
         return value;
     }

@@ -7,13 +7,11 @@ public class Retorno extends Instruccion {
         this.returnValue = returnValue;
     }
 
-    public Retorno(){
-
-    }
+    public Retorno(){}
 
     @Override
     public String toString(){
-        return "Return " + this.returnValue + "\n";
+        return this.returnValue != null ? "Return " + this.returnValue + "\n" : "Return vacio\n";
     }
 
     @Override

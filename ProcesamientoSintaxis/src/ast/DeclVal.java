@@ -11,7 +11,7 @@ public class DeclVal extends Declaracion{
     @Override
     public String toString() {
         String ret;
-        ret = "DEC: " + this.getType() + " " + this.getName() +" VALUE: " + this.val.toString() + "\n";
+        ret = "DECLARACION: " + this.getType() + " " + this.getName() +" VALUE: " + this.val.toString() + "\n";
         return ret;
     }
 }

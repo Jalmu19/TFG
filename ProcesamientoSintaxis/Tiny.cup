@@ -35,14 +35,14 @@ terminal IGUAL, IGUALIGUAL, DISTINTO, PLUSPLUS, MENOSMENOS, MENOR, MAYOR, MENORI
 terminal PAP, PCIERRE, CAP, CCIERRE, LAP, LCIERRE;
 
 
-non terminal  LinkedList<Instruccion> P, LInst, ElseCase;
-non terminal Instruccion Inst, Cond, Asig, Bucle, Function, Devolver;
+non terminal  LinkedList<Instruccion> P, LInst, ElseCase, Parametros;
+non terminal Instruccion Inst, Cond, Asig, Bucle, Function, Devolver, Decl;
 non terminal SimpleOp OpSimple;
-non terminal Declaracion Decl;
+//non terminal Declaracion Decl;
 non terminal DeclVal DeclVal;
 non terminal E E0, E1, E2, E3, E4;
 non terminal Elif ElifCase;
-non terminal LinkedList<Declaracion> Parametros;
+//non terminal LinkedList<Declaracion> Parametros;
 
 P       ::= LInst : l
             {:RESULT = l; :};
@@ -55,80 +55,80 @@ LInst ::=
           {: RESULT = new LinkedList(); :};
 
 Inst ::= Cond : c
-         {: RETURN = c; :};
+         {: RESULT = c; :};
 Inst ::= Asig : a
-         {: RETURN = a; :};
+         {: RESULT = a; :};
 Inst ::= Decl : d PUNTOCOMA
-         {: RETURN = d; :};
+         {: RESULT = d; :};
 Inst ::= DeclVal : dv PUNTOCOMA
-         {: RETURN = dv; :};
+         {: RESULT = dv; :};
 Inst ::= Bucle : b
-         {: RETURN = b; :};
+         {: RESULT = b; :};
 Inst ::= Function : f
-         {: RETURN = f; :};
+         {: RESULT = f; :};
 Inst ::= Devolver : r PUNTOCOMA
-         {: RETURN = r; :};
+         {: RESULT = r; :};
 
 Asig ::= IDEN : id IGUAL E0 : valor PUNTOCOMA
-         {: RETURN = new Asignacion(id.lexema, valor); :};
+         {: RESULT = new Asignacion(id.lexema, valor); :};
 
-Decl ::= TIPO_ENT : t IDEN : id
-         {: RETURN : new Declaracion(Type.NUM, id.lexema); :};
-Decl ::= TIPO_FLOAT : t IDEN : id
-         {: RETURN : new Declaracion(Type.FLOAT, id.lexema); :};
-Decl ::= TIPO_BOOL : t IDEN : id
-         {: RETURN : new Declaracion(Type.BOOL, id.lexema); :};
+Decl ::= TIPO_ENT IDEN : id
+         {: RESULT = new Declaracion(Type.NUM, id.lexema); :};
+Decl ::= TIPO_FLOAT IDEN : id
+         {: RESULT = new Declaracion(Type.FLOAT, id.lexema); :};
+Decl ::= TIPO_BOOL IDEN : id
+         {: RESULT = new Declaracion(Type.BOOL, id.lexema); :};
 
 DeclVal ::= TIPO_ENT : t IDEN : id IGUAL E0 : val
-         {: RETURN : new DeclVal(Type.NUM, id.lexema, val); :};
+         {: RESULT = new DeclVal(Type.NUM, id.lexema, val); :};
 DeclVal ::= TIPO_FLOAT : t IDEN : id IGUAL E0 : val
-         {: RETURN : new DeclVal(Type.FLOAT, id.lexema, val); :};
+         {: RESULT = new DeclVal(Type.FLOAT, id.lexema, val); :};
 DeclVal ::= TIPO_BOOL : t IDEN : id IGUAL E0 : val
-         {: RETURN : new DeclVal(Type.BOOL, id.lexema, val); :};
+         {: RESULT = new DeclVal(Type.BOOL, id.lexema, val); :};
 
 Cond ::= IF PAP E0 : cond PCIERRE LAP LInst : l LCIERRE ElifCase : elf ElseCase : e
-         {: RETURN = new Condicional(cond, l, e, elf); :};
+         {: RESULT = new Condicional(cond, l, e, elf); :};
 
 ElseCase  ::= ELSE LAP LInst : l LCIERRE
-              {: RETURN = l; :};
+              {: RESULT = l; :};
 ElseCase  ::=
-              {: RETURN = new LinkedList(); :};
+              {: RESULT = new LinkedList(); :};
 
-ElifCase  ::= ELIF PAP E0 : cond PCIERRE LAP LInst: l LCIERRE ElifCase
-              {: RETURN = new Elif(cond, l); :};
+ElifCase  ::= ELIF PAP E0 : cond PCIERRE LAP LInst: l LCIERRE
+              {: RESULT = new Elif(cond, l); :};
 ElifCase  ::=
-              {: RETURN = new Elif(); :};
+              {: RESULT = new Elif(); :};
 
 OpSimple ::= IDEN : id PLUSPLUS
-        {: RETURN = new SimpleOp(id.lexema, KindOp1.MASMAS); :};
+        {: RESULT = new SimpleOp(id.lexema, KindOp1.MASMAS); :};
 OpSimple ::= IDEN : id MENOSMENOS
-        {: RETURN = new SimpleOp(id.lexema, KindOp1.MENOSMENOS); :};
+        {: RESULT = new SimpleOp(id.lexema, KindOp1.MENOSMENOS); :};
 
 Bucle ::= FOR PAP DeclVal : it PUNTOCOMA E0 : cond PUNTOCOMA OpSimple : op PCIERRE LAP LInst : l LCIERRE
-          {: RETURN = new For(KindBucle.FOR, l, cond, it, op); :};
+          {: RESULT = new For(KindBucle.FOR, l, cond, it, op); :};
 Bucle ::=  WHILE PAP E0 : cond PCIERRE LAP LInst: l LCIERRE
-          {: RETURN = new While(KindBucle.WHILE, l, cond); :};
+          {: RESULT = new While(KindBucle.WHILE, l, cond); :};
 
 Function ::= FUNC TIPO_ENT IDEN : id PAP Parametros : param PCIERRE LAP LInst : l LCIERRE
-             {: RETURN = new Function(l, param,Type.NUM,id.lexema); :};
+             {: RESULT = new Function(l, param,Type.NUM,id.lexema); :};
 
 Function ::= FUNC TIPO_BOOL IDEN: id PAP Parametros : param PCIERRE LAP LInst : l LCIERRE
-             {: RETURN = new Function(l, param,Type.BOOL,id.lexema); :};
+             {: RESULT = new Function(l, param,Type.BOOL,id.lexema); :};
 
 Function ::= FUNC TIPO_FLOAT IDEN : id PAP Parametros : param PCIERRE LAP LInst : l LCIERRE
-             {: RETURN = new Function(l, param,Type.FLOAT,id.lexema); :};
+             {: RESULT = new Function(l, param,Type.FLOAT,id.lexema); :};
 
 Devolver ::= RET E0 : op
-            {: RETURN = new Retorno(op); :};
+            {: RESULT = new Retorno(op); :};
 Devolver ::= RET
-            {: RETURN = new Retorno(); :};
+            {: RESULT = new Retorno(); :};
 
 Parametros ::= Decl : d Parametros : p
                {: p.addFirst(d);
-                  RETURN = p;
+                  RESULT = p;
                :};
 Parametros ::=
-               {: RETURN = new LinkedList(); :};
+               {: RESULT = new LinkedList(); :};
 
 E0  ::= E1 : op1 IGUALIGUAL E1 : op2
         {: RESULT = new EBin(BinOps.IGUALIGUAL, op1, op2); :};
@@ -143,21 +143,21 @@ E0  ::= E1 : op1 MENORI E1 : op2
 E0  ::= E1 : op1 MAYORI E1 : op2
         {: RESULT = new EBin(BinOps.MAYORI, op1, op2); :};
 E0  ::= E1 : exp
-        {: RETURN = exp; :};
+        {: RESULT = exp; :};
 
 E1  ::= E1 : op1 MAS E2 : op2
-        {: RETURN = new EBin(BinOps.MAS, op1, op2); :};
+        {: RESULT = new EBin(BinOps.MAS, op1, op2); :};
 E1  ::= E1 : op1 MENOS E2 : op2
-        {: RETURN = new EBin(BinOps.MENOS, op1, op2); :};
+        {: RESULT = new EBin(BinOps.MENOS, op1, op2); :};
 E1  ::= E2 : exp
-        {: RETURN = exp; :};
+        {: RESULT = exp; :};
 
 E2  ::= E2 : op1 MULTI E3 : op2
-        {: RETURN = new EBin(BinOps.MULTI, op1, op2); :};
+        {: RESULT = new EBin(BinOps.MULTI, op1, op2); :};
 E2  ::= E2 : op1 DIV E3 : op2
-        {: RETURN = new EBin(BinOps.DIV, op1, op2); :};
+        {: RESULT = new EBin(BinOps.DIV, op1, op2); :};
 E2  ::= E3 : exp
-        {: RETURN = exp; :};
+        {: RESULT = exp; :};
 
 E3      ::= ENT: value
             {: RESULT = new Num(value.lexema); :};
@@ -170,5 +170,5 @@ E3      ::= IDEN : id
 E3      ::= PAP E0: exp PCIERRE
             {: RESULT = exp; :};
 E3      ::= FLOAT : f
-            {: RESULT = new Num(f.lexema); :};
+            {: RESULT = new FloatNum(f.lexema); :};
 

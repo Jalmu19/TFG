@@ -1,15 +1,24 @@
 # Este es un ejemplo #
 
-ent x;
-ent y;
-bool b;
+if(x == w){
+    return 1;
+}
+elif(x < 2){
+    return true;
+}
+else{
+    return 5;
+}
 
-x = 13;
-y = 2;
+func float pepe(int r){
+    while(i){
+        return;
+    }
+}
 
-si (a == y)[
-   b = falso;
-] sino [
-   b = x == y + 2;
-]
+for(int i = 0; i < 2; i--){
+    return s;
+}
 
+
+//float r = 42.0;//no va

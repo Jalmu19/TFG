@@ -14,7 +14,7 @@ public class Declaracion extends Instruccion {
       return KindI.DECLARACION;
   }
   public String toString() {
-      return "DEC: " + type + " " + name + "\n";
+      return "DECLARACION: " + this.type + " " + this.name + "\n";
   }
 
   public String getName(){
