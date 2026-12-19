@@ -69,6 +69,8 @@ Inst ::= Function : f
          {: RESULT = f; :};
 Inst ::= Devolver : r PUNTOCOMA
          {: RESULT = r; :};
+Inst ::= OpSimple : op PUNTOCOMA
+         {: RESULT = op; :};
 
 Asig ::= IDEN : id IGUAL E0 : valor PUNTOCOMA
          {: RESULT = new Asignacion(id.lexema, valor); :};

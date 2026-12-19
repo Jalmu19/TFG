@@ -1,14 +1,15 @@
 REVISAR LOS TODOES QUE HAYA EN EL CODIGO
 
-De momento voy a poner que los for tienen solo ++i o --i
--> hay que hacer un nodo a parte que pueda ser op1(opSimple) o una E0 como en la practica anterior
+(Hecho)De momento voy a poner que los for tienen solo ++i o --i
+(Hecho)Problema: que ++i es una instruccion y no puedo ponerla en el for
+-> hay que hacer un nodo a parte que pueda ser op1(opSimple) o una E0 como en la practica anterior (Nop)
 
 Poner en toStrings sin \n, si en algun punto los necesito, por ejemplo, si llamo a alguna instruccion
 los añado en ese punto a mano.
 
 El problema de los parámetros y las comas 2, ahora es personal -> (o pones coma al final de los parámetros o no va)
 |
-->Posible acercamiento a la solucion en lo último escrito: usar un Parametro (1 o 0)
+ ->Posible acercamiento a la solucion en lo último escrito: usar un Parametro (1 o 0)
   y un Parametros(muchos(Parametro COMA parametro...) o ninguno) => de momento no va
 
   Parametro ::= Decl : d
@@ -23,7 +24,7 @@ El problema de los parámetros y las comas 2, ahora es personal -> (o pones coma
   Parametros ::=
                  {: RESULT = new LinkedList(); :};
 
-No pilla numeros reales, si lleva . no lo lee y sale null pero si crea el nodo como tal
+No pilla numeros reales, si lleva "." no lo lee y sale null pero si crea el nodo como tal
 
 
 Estoy observando que hay cosas que pueden ser las dos cosas y no se como ponerlo, por ejemplo:
@@ -31,4 +32,4 @@ Estoy observando que hay cosas que pueden ser las dos cosas y no se como ponerlo
 opSimple es una instruccion(extends instruccion) pero en .cup lo he definido como SimpleOp(nodo que he creado)
 "non terminal SimpleOp OpSimple;". De esta forma solo la puedo usar en bucles for y no como una instruccion normal,
 a no ser que lo cambie en el nodo .java. La duda es si es correcto hacer que algunos atributos sean más "generales"
-a cambio de poder usar un mismo nodo en varios sitios.
+a cambio de poder usar un mismo nodo en varios sitios. -> non terminal con lo qu necesite y añadir una inst de las opSimple
