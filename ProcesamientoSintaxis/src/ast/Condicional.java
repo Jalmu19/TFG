@@ -5,10 +5,9 @@ public class Condicional extends Instruccion {
   private E condicion;
   private LinkedList<Instruccion> inst_IF;
   private LinkedList<Instruccion> inst_ELSE;
-  //TODO: Hacer LinkdeList<Elif>, puede haber mas de uno
-  private Elif inst_ELIF;
+  private LinkedList<Elif> inst_ELIF;
 
-public Condicional(E condicion, LinkedList<Instruccion> inst_IF, LinkedList<Instruccion> inst_ELSE, Elif inst_ELIF) {
+public Condicional(E condicion, LinkedList<Instruccion> inst_IF, LinkedList<Instruccion> inst_ELSE, LinkedList<Elif> inst_ELIF) {
    this.condicion = condicion;
    this.inst_IF = inst_IF;
    this.inst_ELSE = inst_ELSE;
@@ -24,8 +23,10 @@ public Condicional(E condicion, LinkedList<Instruccion> inst_IF, LinkedList<Inst
     for(Instruccion instr : this.inst_IF) {
        value += "   " + instr.toString();
     }
-
-    value += this.inst_ELIF.toString();
+    //Elif's que pueda haber
+    for(Elif e : this.inst_ELIF) {
+        value += e.toString();
+    }
 
     value += "ELSE:\n";
     for(Instruccion instr : this.inst_ELSE) {

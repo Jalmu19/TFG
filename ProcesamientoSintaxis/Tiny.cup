@@ -42,6 +42,7 @@ non terminal Declaracion Decl;
 non terminal DeclVal DeclVal;
 non terminal E E0, E1, E2, E3, E4;
 non terminal Elif ElifCase;
+non terminal LinkedList<Elif> ElifList;
 non terminal LinkedList<Declaracion> Parametros;
 
 P       ::= LInst : l
@@ -86,7 +87,7 @@ DeclVal ::= TIPO_FLOAT : t IDEN : id IGUAL E0 : val
 DeclVal ::= TIPO_BOOL : t IDEN : id IGUAL E0 : val
          {: RESULT = new DeclVal(Type.BOOL, id.lexema, val); :};
 
-Cond ::= IF PAP E0 : cond PCIERRE LAP LInst : l LCIERRE ElifCase : elf ElseCase : e
+Cond ::= IF PAP E0 : cond PCIERRE LAP LInst : l LCIERRE ElifList : elf ElseCase : e
          {: RESULT = new Condicional(cond, l, e, elf); :};
 
 ElseCase  ::= ELSE LAP LInst : l LCIERRE
@@ -94,14 +95,23 @@ ElseCase  ::= ELSE LAP LInst : l LCIERRE
 ElseCase  ::=
               {: RESULT = new LinkedList(); :};
 
+ElifList ::=
+            {:RESULT = new LinkedList(); :};
+ElifList ::= ElifCase : ec ElifList : el
+            {:  el.addFirst(ec);
+                RESULT = el;
+            :};
+
 ElifCase  ::= ELIF PAP E0 : cond PCIERRE LAP LInst: l LCIERRE
               {: RESULT = new Elif(cond, l); :};
-ElifCase  ::=
-              {: RESULT = new Elif(); :};
 
 OpSimple ::= IDEN : id PLUSPLUS
         {: RESULT = new SimpleOp(id.lexema, KindOp1.MASMAS); :};
+OpSimple ::= PLUSPLUS IDEN : id
+        {: RESULT = new SimpleOp(id.lexema, KindOp1.MASMAS); :};
 OpSimple ::= IDEN : id MENOSMENOS
+        {: RESULT = new SimpleOp(id.lexema, KindOp1.MENOSMENOS); :};
+OpSimple ::= MENOSMENOS IDEN : id
         {: RESULT = new SimpleOp(id.lexema, KindOp1.MENOSMENOS); :};
 
 Bucle ::= FOR PAP DeclVal : it PUNTOCOMA E0 : cond PUNTOCOMA OpSimple : op PCIERRE LAP LInst : l LCIERRE

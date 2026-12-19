@@ -6,15 +6,23 @@ if(x == w){
 elif(x < 2){
     return true;
 }
+elif(true){
+    return false;
+}
+elif(false){
+    return;
+}
 else{
     return 5;
 }
 
-func float pepe(int r, int e, float ree, boolean tres,){
+func float pepe(){
     while(i){
         return;
     }
 }
+
+int s = 9;
 
 for(int i = 0; i < 2; i--){
     return s;
