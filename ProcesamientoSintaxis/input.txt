@@ -1,30 +1,43 @@
 # Este es un ejemplo #
+/*
+    if(x == w){
+        return 1;
+    }
+    elif(x < 2){
+        return true;
+    }
+    elif(true){
+        return false;
+    }
+    elif(false){
+        return;
+    }
+    else{
+        return 5;
+    }
+*/
 
-if(x == w){
-    return 1;
-}
-elif(x < 2){
-    return true;
-}
-elif(true){
-    return false;
-}
-elif(false){
+while(i){
     return;
-}
-else{
-    return 5;
 }
 
 func float pepe(){
-    while(i){
-        return;
-    }
+   return;
 }
 
-for(int i = 0; i < 2; i--){
-    return s;
+func float pepe(float r){
+   return;
 }
 
+func float pepe(boolean p, int r){
+   return;
+}
 
-float r = 42.23;
+func float pepe(float d, int e, boolean w){
+   return;
+}
+
+//for(int i = 0; i < 2; i--){
+//     return s;
+// }
+//float r = 42.23;

@@ -135,10 +135,15 @@ Devolver ::= RET E0 : op
 Devolver ::= RET
             {: RESULT = new Retorno(); :};
 
-Parametros ::= Decl : d COMA Parametros : p
-               {: p.addFirst(d);
+Parametros ::= Parametros : p COMA Decl : d
+               {: p.addLast(d);
                   RESULT = p;
                :};
+Parametros ::= Decl : d
+              {: LinkedList<Declaracion> p = new LinkedList();
+                  p.addFirst(d);
+                  RESULT = p;
+              :};
 Parametros ::=
                {: RESULT = new LinkedList(); :};
 
