@@ -8,7 +8,7 @@ public class For extends Bucle{
     //los for añaden la declaracio con valor y el incremento
 
     private DeclVal var;
-    //TODO: Ver fichero por hacer.txt, implementar que se pueda usar tambien i + 5
+    //TODO: implementar que se pueda usar tambien i + 5
     private SimpleOp incremento;
 
     public For(KindBucle type, LinkedList<Instruccion> inst, E condicion, DeclVal var, SimpleOp incr) {

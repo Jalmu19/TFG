@@ -1,11 +1,32 @@
 REVISAR LOS TODOES QUE HAYA EN EL CODIGO
+Figma: https://www.figma.com/board/bTCyPxgh0nzDmMJpiFXvjN/Proces.-Sintaxis?node-id=0-1&t=R6SHeTGIq6OD6CxG-0
+
+Poner en toStrings sin \n, si en algun punto los necesito, por ejemplo, si llamo a alguna instruccion
+los añado en ese punto a mano.
+
+Comentarios multilinea raros -> una vez vale, dos ya no lo pilla (ignora el codigo entero)
+
+Hacer for's que, ademas de ++/--i se puedan poner EBin i + 2 o lo que sea
+
+Elif de quien extiende? de momento de instruccion pero no le veo sentido
+
+A lo mejor hay que hacer una reestructuracion -> mirar el Figma
+
+
+
+Estoy observando que hay cosas que pueden ser las dos cosas y no se como ponerlo, por ejemplo:
+
+opSimple es una instruccion(extends instruccion) pero en .cup lo he definido como SimpleOp(nodo que he creado)
+"non terminal SimpleOp OpSimple;". De esta forma solo la puedo usar en bucles for y no como una instruccion normal,
+a no ser que lo cambie en el nodo .java. La duda es si es correcto hacer que algunos atributos sean más "generales"
+a cambio de poder usar un mismo nodo en varios sitios. -> non terminal con lo que necesite y añadir una inst de las opSimple
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 (Hecho)De momento voy a poner que los for tienen solo ++i o --i
 (Hecho)Problema: que ++i es una instruccion y no puedo ponerla en el for
 -> hay que hacer un nodo a parte que pueda ser op1(opSimple) o una E0 como en la practica anterior (Nop)
 
-Poner en toStrings sin \n, si en algun punto los necesito, por ejemplo, si llamo a alguna instruccion
-los añado en ese punto a mano.
 
 (Hecho)El problema de los parámetros y las comas 2, ahora es personal -> (o pones coma al final de los parámetros o no va)
 |
@@ -25,14 +46,3 @@ los añado en ese punto a mano.
                 {: RESULT = new LinkedList(); :};
 
 (Hecho)No pilla numeros reales, si lleva "." no lo lee y sale null pero si crea el nodo como tal
-
-
-Estoy observando que hay cosas que pueden ser las dos cosas y no se como ponerlo, por ejemplo:
-
-opSimple es una instruccion(extends instruccion) pero en .cup lo he definido como SimpleOp(nodo que he creado)
-"non terminal SimpleOp OpSimple;". De esta forma solo la puedo usar en bucles for y no como una instruccion normal,
-a no ser que lo cambie en el nodo .java. La duda es si es correcto hacer que algunos atributos sean más "generales"
-a cambio de poder usar un mismo nodo en varios sitios. -> non terminal con lo que necesite y añadir una inst de las opSimple
-
-
-Comentarios multilinea raros -> una vez vale, dos ya no lo pilla (ignora el codigo entero)
