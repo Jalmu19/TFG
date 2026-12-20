@@ -182,5 +182,5 @@ E3      ::= IDEN : id
 E3      ::= PAP E0: exp PCIERRE
             {: RESULT = exp; :};
 E3      ::= FLOAT : f
-            {: RESULT = new FloatNum(f.lexema); :};
+            {: RESULT = new FloatNum(new String(f.lexema)); :};
 

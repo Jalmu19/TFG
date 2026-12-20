@@ -26,7 +26,7 @@ public class ALexOperations {
   public UnidadLexica unidadRet(){return new UnidadLexica(alex.fila(), alex.columna(), ClaseLexica.RET,alex.lexema());}
 
   public UnidadLexica unidadEnt() { return new UnidadLexica(alex.fila(),alex.columna(),ClaseLexica.ENT,alex.lexema());}
-  public UnidadLexica unidadFloat(){return new UnidadLexica(alex.fila(), alex.columna(), ClaseLexica.FLOAT);}
+  public UnidadLexica unidadFloat(){return new UnidadLexica(alex.fila(), alex.columna(), ClaseLexica.FLOAT, alex.lexema());}
 
   public UnidadLexica unidadPriv(){return new UnidadLexica(alex.fila(), alex.columna(), ClaseLexica.PRIV); }
   public UnidadLexica unidadPub(){return new UnidadLexica(alex.fila(), alex.columna(), ClaseLexica.PUB); }
